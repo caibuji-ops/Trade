@@ -1,0 +1,336 @@
+# AI 物理层错价猎手——18 只标的清单 v2
+# 取代 v1 的 22 只 universe
+# 核心论点:从"AI 物理层主题"转向"AI 主题中的错价狩猎"
+
+meta:
+  version: "2.0"
+  thesis: "在 AI capex 浪潮中识别并狩猎被分类错位、整合溢价未反映、被错误周期化定价的标的"
+  total_securities: 18
+  active_coverage: 15
+  tracking_only: 3
+
+baskets:
+
+  # ═══════════════════════════════════════════════════════════
+  # Tier 1: 核心错价(目标合计 30-50% 仓位)
+  # ═══════════════════════════════════════════════════════════
+  T1_core_mispricing:
+    description: "分类错位驱动的核心错价机会"
+    target_allocation: [0.30, 0.50]
+    high_conviction: true
+    securities:
+      - ticker: MU
+        company_name: Micron Technology
+        sub_sector: dram_hbm_memory
+        target_allocation: [0.13, 0.18]
+        thesis: "HBM 2026 全年签约,$100B HBM TAM 2028 提前 2 年到达。市场仍按 50% NAND + 50% 周期 DRAM 旧业务结构定价"
+        forward_pe_apr2026: 7.3
+        runup_status: "未透支"
+        key_data_points:
+          - "FY2026 营收增速预期 +56%"
+          - "FY2026 EPS 预期增长 651%"
+          - "HBM3E 已量产,HBM4 2026 Q2 量产"
+          - "2026 全年 HBM 供应已通过价量协议锁定"
+        primary_risk: "HBM 行业供给端追赶过快导致 ASP 下行"
+
+      - ticker: DELL
+        company_name: Dell Technologies
+        sub_sector: ai_server_integration
+        target_allocation: [0.10, 0.15]
+        thesis: "$43B AI 服务器 backlog,但市场仍按传统 PC + 企业服务器周期股定价"
+        forward_pe_apr2026: 13.5
+        runup_status: "未透支"
+        key_data_points:
+          - "去年 AI 订单 $64B"
+          - "进入 2026 年 backlog 创纪录 $43B"
+          - "2026 超大规模 capex 50%+ 增长有望延续到 $600B+"
+          - "17% 年化 EPS 增长一致预期"
+        primary_risk: "服务器毛利率持续被超大规模厂商压缩"
+
+      - ticker: HPE
+        company_name: Hewlett Packard Enterprise
+        sub_sector: networking_systems
+        target_allocation: [0.07, 0.12]
+        thesis: "Juniper 收购整合后网络业务大跃进,但市场仍把 HPE 当传统 IT"
+        forward_pe_apr2026: 17.0
+        runup_status: "未透支"
+        key_data_points:
+          - "Q1 FY2026 网络段收入 +151.5% YoY 至 $2.7B"
+          - "数据中心网络 +382.6% YoY 至 $444M"
+          - "全年网络段指引 +68% 到 +73%"
+          - "Juniper $13.4B 收购于 2025/7/2 完成"
+          - "YTD 仅 +15.8%(对比 AI 同行涨幅)"
+        primary_risk: "Juniper 整合协同效应不及预期"
+
+  # ═══════════════════════════════════════════════════════════
+  # Tier 2: 二阶错价(目标合计 15-25% 仓位)
+  # ═══════════════════════════════════════════════════════════
+  T2_secondary_mispricing:
+    description: "已部分定价但相对透支阵营仍合理的二阶机会"
+    target_allocation: [0.15, 0.25]
+    moderate_conviction: true
+    securities:
+      - ticker: AMKR
+        company_name: Amkor Technology
+        sub_sector: advanced_packaging
+        target_allocation: [0.05, 0.08]
+        thesis: "先进封装(2.5D for HBM/GPU)从未来概念变成实际收入,P/E 与增长匹配"
+        forward_pe_apr2026: 30.0
+        runup_status: "合理估值"
+        key_data_points:
+          - "FY2027 EPS 增速预期 36.13%"
+          - "Arizona 厂房资本支出 2026 大幅上升"
+          - "2.5D for HBM 量产爬坡"
+        primary_risk: "Arizona 投产爬坡周期长,短期资本支出压制利润率"
+
+      - ticker: STX
+        company_name: Seagate Technology
+        sub_sector: hdd_hamr_storage
+        target_allocation: [0.05, 0.08]
+        thesis: "HAMR 量产领先 WDC,2026 产能签约,nearline HDD 长协至 2027"
+        forward_pe_apr2026: 18.0
+        runup_status: "已部分定价(2025 涨幅 219%)"
+        key_data_points:
+          - "Mozaic 4+ TB/disk HAMR 平台已量产"
+          - "2026 nearline HDD 产能 PO 全部锁定"
+          - "Wells Fargo 目标价 $270"
+        primary_risk: "SSD 成本下降速度超预期蚕食 nearline HDD 需求"
+
+      - ticker: WDC
+        company_name: Western Digital
+        sub_sector: hdd_post_split
+        target_allocation: [0.05, 0.08]
+        thesis: "拆分后纯存储,2026 产能签约,Morningstar 公允价值 $277"
+        forward_pe_apr2026: 28.0
+        runup_status: "已部分定价"
+        key_data_points:
+          - "2026 产能完全被超大规模签约"
+          - "HAMR 2027 量产"
+          - "Morningstar 公允价值 $277"
+          - "中位数目标价 $325"
+        primary_risk: "HAMR 比 STX 晚 1 年量产,技术迁移期承压"
+
+  # ═══════════════════════════════════════════════════════════
+  # Tier 3: 复苏型机会(目标合计 10-15% 仓位)
+  # ═══════════════════════════════════════════════════════════
+  T3_recovery_value:
+    description: "Q1 2026 抛售或长期被低估的高质量复苏标的"
+    target_allocation: [0.10, 0.15]
+    moderate_conviction: true
+    securities:
+      - ticker: ORCL
+        company_name: Oracle Corporation
+        sub_sector: cloud_ai_platform
+        target_allocation: [0.04, 0.06]
+        thesis: "OCI 拿下 OpenAI、Meta、xAI 大单,但仍按老 SAP 替代品定价"
+        morningstar_discount: 0.19
+        morningstar_fair_value: 220
+        runup_status: "未透支"
+        key_data_points:
+          - "OCI 增长加速,AI 大客户合同集中签订"
+          - "Morningstar 公允价值 $220"
+          - "AI 应用层与基建层垂直整合优势"
+        primary_risk: "GPU 供给受限制约 OCI 扩展速度"
+
+      - ticker: NOW
+        company_name: ServiceNow
+        sub_sector: enterprise_ai_software
+        target_allocation: [0.03, 0.05]
+        thesis: "从 2025/7 高点回撤 47%,但 Now Assist ARR 已破 $600M"
+        runup_status: "已超跌"
+        drawdown_from_peak: 0.47
+        key_data_points:
+          - "Now Assist ARR > $600M,目标 2026 底 $1B"
+          - "管理层指引订阅收入 +20%"
+          - "2026 收入指引 $15.53-15.57B"
+        primary_risk: "企业软件支出在通胀环境下被推迟"
+
+      - ticker: IBM
+        company_name: IBM Corporation
+        sub_sector: hybrid_ai_quantum
+        target_allocation: [0.03, 0.05]
+        thesis: "量子计算+混合 AI 基础设施,被低估的企业 AI 平台"
+        runup_status: "未透支"
+        key_data_points:
+          - "Morningstar 列入 AI-resilient 名单"
+          - "量子计算商业化推进"
+          - "Watsonx + 混合云 AI 部署"
+        primary_risk: "量子商业化时间表持续推迟"
+
+  # ═══════════════════════════════════════════════════════════
+  # Tier 4: AI 电力二阶受益(目标合计 15-25% 仓位)
+  # ═══════════════════════════════════════════════════════════
+  T4_power_beneficiaries:
+    description: "Utility 估值机制限制了上行,但 AI capex 落地最直接"
+    target_allocation: [0.15, 0.25]
+    defensive_exposure: true
+    securities:
+      - ticker: WEC
+        company_name: WEC Energy Group
+        sub_sector: utility_midwest
+        target_allocation: [0.03, 0.05]
+        thesis: "中西部数据中心走廊,$23.7B 资本投资计划"
+        key_data_points:
+          - "$23.7B 资本投资计划至 2028"
+          - "管理层 6.5-7% 年化 EPS 增长目标"
+          - "Morningstar 列为低估值"
+        morningstar_status: "undervalued"
+
+      - ticker: ETR
+        company_name: Entergy Corporation
+        sub_sector: utility_south
+        target_allocation: [0.03, 0.05]
+        thesis: "美国南部 AI 数据中心暴露,$41B 资本计划"
+        key_data_points:
+          - "$41B 资本计划 2026-2029"
+          - "8%+ 复合年化 EPS 增长"
+          - "2.8% 股息收益率"
+          - "Morningstar undervalued"
+
+      - ticker: DTE
+        company_name: DTE Energy
+        sub_sector: utility_michigan
+        target_allocation: [0.03, 0.05]
+        thesis: "密歇根 AI 数据中心新增容量,$36.5B 五年计划"
+        key_data_points:
+          - "$36.5B 五年投资计划"
+          - "2026 电气和燃气监管审查"
+          - "电气和燃气子公司贡献 90%+ 经营利润"
+
+      - ticker: PNW
+        company_name: Pinnacle West Capital
+        sub_sector: utility_arizona
+        target_allocation: [0.03, 0.05]
+        thesis: "亚利桑那数据中心走廊核心服务商"
+        key_data_points:
+          - "亚利桑那 DC 容量增长直接受益"
+          - "Morningstar 列为低估值"
+        morningstar_status: "undervalued"
+
+      - ticker: VST
+        company_name: Vistra Corp
+        sub_sector: power_generator_nuclear_gas
+        target_allocation: [0.02, 0.04]
+        thesis: "核电+天然气调峰组合,已被分析师下调过有回撤"
+        runup_status: "已部分回撤"
+        volatility_warning: true
+        key_data_points:
+          - "Comanche Peak 核电站 20 年 PPA 给某超大规模客户"
+          - "Amazon、Microsoft 太阳能 PPA"
+          - "已被分析师下调过,提供入场机会"
+        primary_risk: "天然气价格波动,以及 PPA 客户违约风险"
+
+  # ═══════════════════════════════════════════════════════════
+  # Tier 5: 透支股追踪池(零仓位但每日跟踪)
+  # ═══════════════════════════════════════════════════════════
+  T5_sentiment_trackers:
+    description: "Sell-side 共识代表,作为市场情绪温度计跟踪"
+    target_allocation: [0.0, 0.0]
+    tracking_only: true
+    securities:
+      - ticker: VRT
+        company_name: Vertiv Holdings
+        purpose: "AI 物理层 sell-side 共识第一名"
+        forward_pe_apr2026: 47.4
+        ev_ebitda_ttm: 30
+        runup_status: "已透支"
+        tracking_role: "情绪温度计 - 当 VRT 跑赢 MU 时市场处于故事股模式"
+
+      - ticker: MRVL
+        company_name: Marvell Technology
+        purpose: "已经透支的客户化 ASIC 故事代表"
+        forward_pe_apr2026: 39.9
+        ev_ebitda_ttm: 51
+        runup_status: "已严重透支"
+        runup_signal: "现价已超过卖方平均目标价 24%"
+        tracking_role: "ASIC 故事股的反向指标"
+
+      - ticker: NVDA
+        company_name: NVIDIA Corporation
+        purpose: "AI 算力侧基准,中性参考"
+        forward_pe_apr2026: 24.0
+        runup_status: "中性(增长支撑估值)"
+        tracking_role: "AI 主题的总市场基准"
+
+# ═══════════════════════════════════════════════════════════
+# 同业对标分组(用于 peer_compare.py)
+# 注意:这与 Tier 分组不同,Tier 是仓位配置维度,peer 是财务可比性维度
+# ═══════════════════════════════════════════════════════════
+peer_groups:
+
+  memory_storage:
+    members: [MU, STX, WDC]
+    primary_metrics: [revenue_growth, gross_margin, capex_intensity, hbm_or_hamr_mix]
+
+  ai_servers_systems:
+    members: [DELL, HPE]
+    primary_metrics: [ai_backlog, networking_revenue_growth, gross_margin]
+
+  semi_advanced_packaging:
+    members: [AMKR]  # 与 AMAT、LRCX、KLAC 对标但后者不在 universe 内
+    external_benchmarks: [AMAT, LRCX, KLAC]
+    primary_metrics: [revenue_growth, capex_intensity, advanced_packaging_mix]
+
+  enterprise_ai_software:
+    members: [ORCL, NOW, IBM]
+    primary_metrics: [arr_growth, operating_margin, fcf_yield]
+
+  ai_utilities:
+    members: [WEC, ETR, DTE, PNW]
+    external_benchmarks: [DUK, NEE]
+    primary_metrics: [capex_to_revenue, eps_growth_target, regulatory_climate]
+
+  ai_power_generators:
+    members: [VST]
+    external_benchmarks: [CEG, TLN]
+    primary_metrics: [generation_capacity_mw, ppa_coverage, hyperscaler_exposure]
+
+  priced_in_trackers:
+    members: [VRT, MRVL, NVDA]
+    purpose: "情绪温度计组,不持仓但每日跟踪相对表现"
+
+# ═══════════════════════════════════════════════════════════
+# 自定义"AI 错价指数"
+# ═══════════════════════════════════════════════════════════
+custom_index:
+  name: "AI Mispricing Hunter Composite"
+  description: "Tier 1 + Tier 2 + Tier 3 等权,代表错价猎手组合"
+  members_equal_weight:
+    - MU
+    - DELL
+    - HPE
+    - AMKR
+    - STX
+    - WDC
+    - ORCL
+    - NOW
+    - IBM
+  rebalance_frequency: monthly
+  benchmark: SPY
+  comparison_index:
+    name: "Sell-side Consensus AI Infrastructure"
+    members_equal_weight: [VRT, MRVL, NVDA]
+    purpose: "对照组,跑赢则证明错价猎手论点成立"
+
+# ═══════════════════════════════════════════════════════════
+# 关键的"故事-现实差"基线值(初始化用)
+# 这些是手动调研的初始 SRG 估算,Phase 2 跑通后用算法刷新
+# ═══════════════════════════════════════════════════════════
+initial_srg_estimates:
+  MU: -75      # 严重错价
+  DELL: -60    # 错价
+  HPE: -50     # 错价
+  AMKR: -10    # 接近 fair value
+  STX: 5       # 接近 fair value(已部分涨完)
+  WDC: 10      # 接近 fair value(已部分涨完)
+  ORCL: -25    # 中度错价
+  NOW: -40     # 错价(超跌)
+  IBM: -30     # 中度错价
+  WEC: -15     # 轻度错价(utility 估值天花板)
+  ETR: -15
+  DTE: -10
+  PNW: -20
+  VST: 5       # 接近 fair value
+  VRT: 65      # 严重透支
+  MRVL: 80     # 严重透支(超过目标价)
+  NVDA: 0      # 中性
